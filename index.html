@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -367,6 +367,7 @@
                     if (matched.length === 40) {
                         endGame();
                     }
+                    flipped = [];
                 } else {
                     document.getElementById('message').textContent = '❌ No coincide, intenta de nuevo';
                     document.getElementById('message').style.color = '#f44336';
@@ -375,8 +376,14 @@
                         flipped = [];
                         renderBoard();
                     }, 1000);
+                    updateStats();
+                    setTimeout(() => {
+                        document.getElementById('message').textContent = '';
+                    }, 1500);
+                    return;
                 }
 
+                renderBoard();
                 updateStats();
                 setTimeout(() => {
                     document.getElementById('message').textContent = '';
